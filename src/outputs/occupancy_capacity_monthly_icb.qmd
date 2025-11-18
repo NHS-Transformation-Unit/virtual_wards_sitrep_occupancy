@@ -1,0 +1,57 @@
+---
+title: "NHS Virtual Ward Capacity and Occupancy Rates - October 2025"
+author: "<a href='https://github.com/ASW-Analyst/'>Andy Wilson</a><br><a href='https://transformationunit.nhs.uk/'>NHS Transformation Unit</a>"
+date: "11/18/2025"
+date-format: "DD MMMM YYYY"
+format: 
+  html:
+    self-contained: true
+    css: ../config/nhs_tu_theme.css
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  out.width = '100%'
+)
+
+library(here)
+source((here("src", "requirements", "packages.R")))
+source((here("src", "config", "palette.R")))
+source((here("src", "etl", "load.R")))
+source((here("src", "etl", "process.R")))
+source((here("src", "analysis", "chart.R")))
+
+```
+
+```{r tu logo, echo = FALSE}
+
+htmltools::img(src = knitr::image_uri(paste0(here(), "/images/TU_logo_large.png")), 
+               alt = 'logo', 
+               style = 'position:absolute; top:0; right:5%; padding:10px;',
+               width = "180px",
+               heigth = "180px")
+
+```
+
+# Virtual Ward Occupancy and Capacity
+This brief analysis explores virtual ward occupancy and capacity per population for each ICB in the country. The source of the data is the Virtual Ward SitRep published by NHS England and is available [here](https://www.england.nhs.uk/statistics/statistical-work-areas/virtual-ward/).
+
+## Latest Occupancy and Capacity Rates
+The chart below shows the occupancy rates for each ICB alongside the capacity expressed as a rate per 100,000 resident population. This is estimated for each ICB using the total number of patients registered at GP practices in April 2025.
+
+The chart has been divided into four quadrants based on the position of each ICB compared to England overall. England had an occupancy rate of `r scales::percent(england_occupancy, accuracy = 0.1)` and capacity  of `r england_capacity` per 100,000 registered population. For example, ICBs in the bottom-left quadrant have a lower occupancy rate but lower capacity than England. The chart shows that there is significant variation in both occupancy rates and capacity across the country.
+
+```{r icb_scatter}
+
+icb_chart_plotly
+
+```
+
+A few points to note:
+
+- All four ICBs in the North East have both **lower occupancy** and **lower capacity** compared with England.
+- ICBs in the South East report **greater capacity per capita** compared with England overall.
+- Data on occupancy rates was not published for Birmingham and Solihull ICB in the latest publication. Therefore, they are not included in this analysis.
